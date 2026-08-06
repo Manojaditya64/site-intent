@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "site-intent",
+    "title": "Site Intent Scraper",
+    "description": "One-shot qualification scrape per B2B domain (~10 URLs): discovers nested blogs and key pages from home, sitemap index child fetch, optional RSS cadence, one CompanyIntent row per domain.",
+    "version": "1.15",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "ts-crawlee-playwright-chrome"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

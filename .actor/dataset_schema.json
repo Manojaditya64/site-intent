@@ -1,0 +1,44 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Company intent",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "scrape_status",
+                    "scrape_coverage",
+                    "qualify_ready",
+                    "pre_segment",
+                    "business_model",
+                    "has_blog",
+                    "blog_url",
+                    "blog_discovery_source",
+                    "blog_cadence_band",
+                    "pricing_page_exists",
+                    "aeo_copy_present",
+                    "qualification_signals"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "scrape_status": { "label": "Status", "format": "text" },
+                    "qualify_ready": { "label": "Qualify ready", "format": "boolean" },
+                    "pre_segment": { "label": "Pre-segment", "format": "text" },
+                    "scrape_coverage": { "label": "Coverage", "format": "text" },
+                    "business_model": { "label": "Business model", "format": "text" },
+                    "blog_url": { "label": "Blog URL", "format": "link" },
+                    "blog_discovery_source": { "label": "Blog discovery", "format": "text" },
+                    "has_blog": { "label": "Has blog", "format": "boolean" },
+                    "qualification_signals": { "label": "Signals", "format": "array" },
+                    "blog_cadence_band": { "label": "Blog cadence", "format": "text" },
+                    "pricing_page_exists": { "label": "Pricing", "format": "boolean" },
+                    "aeo_copy_present": { "label": "AEO copy", "format": "boolean" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "extends": "@apify/tsconfig",
+    "compilerOptions": {
+        "module": "ESNext",
+        "target": "ESNext",
+        "lib": [
+            "esnext",
+            "dom"
+        ],
+        "outDir": "dist",
+        "sourceMap": true,
+        "noImplicitAny": false,
+        "moduleResolution": "Node",
+        "skipLibCheck": true
+    },
+    "include": [
+        "src/**/*.ts"
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "name": "site-intent",
+    "version": "1.15.0",
+    "type": "module",
+    "description": "One-shot B2B domain qualification scrape — one CompanyIntent row per domain.",
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "dependencies": {
+        "@crawlee/cheerio": "^3.16.0",
+        "@crawlee/playwright": "^3.15.3",
+        "@mozilla/readability": "^0.6.0",
+        "@types/jsdom": "^28.0.0",
+        "@types/mozilla-readability": "^0.2.1",
+        "@types/node": "^25.3.3",
+        "apify": "^3.5.2",
+        "cheerio": "^1.2.0",
+        "crawlee": "^3.16.0",
+        "jsdom": "^28.1.0",
+        "playwright": "1.58.2"
+    },
+    "devDependencies": {
+        "@apify/eslint-config": "^1.0.0",
+        "@apify/tsconfig": "^0.1.1",
+        "eslint": "^9.29.0",
+        "eslint-config-prettier": "^10.1.5",
+        "globals": "^17.0.0",
+        "prettier": "^3.5.3",
+        "tsx": "^4.20.3",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.34.1"
+    },
+    "scripts": {
+        "start": "npm run start:dev",
+        "start:prod": "node dist/main.js",
+        "start:dev": "tsx src/main.ts",
+        "build": "tsc",
+        "lint": "eslint",
+        "lint:fix": "eslint --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "npm run build && node tests/test-rollup.mjs && node tests/test-url-discovery.mjs && node tests/test-sitemap-hints.mjs && node tests/test-extractors.mjs",
+        "test:rollup": "npm run build && node tests/test-rollup.mjs",
+        "test:discovery": "npm run build && node tests/test-url-discovery.mjs",
+        "deploy": "npm run build && npx apify-cli push",
+        "postinstall": "npx crawlee install-playwright-browsers"
+    },
+    "author": "",
+    "license": "ISC"
+}

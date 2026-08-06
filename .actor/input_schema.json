@@ -1,0 +1,88 @@
+{
+    "title": "Site Intent Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "crawl_profile": {
+            "title": "Crawl profile",
+            "type": "string",
+            "description": "intent: one-shot qualification scrape per domain. audit: legacy BFS site crawl.",
+            "enum": ["intent", "zelitho", "audit"],
+            "default": "intent"
+        },
+        "domains": {
+            "title": "Domains",
+            "type": "array",
+            "description": "Company domains (e.g. acme.com). Seeds apex + www home and sitemaps; discovers pricing, blog, careers from homepage links.",
+            "editor": "stringList",
+            "prefill": ["example.com"]
+        },
+        "start_urls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Optional explicit URLs merged with per-domain seeds.",
+            "editor": "requestListSources"
+        },
+        "start_url": {
+            "title": "Start URL (audit only)",
+            "type": "string",
+            "description": "Legacy single URL for audit profile BFS crawl.",
+            "editor": "textfield"
+        },
+        "max_pages": {
+            "title": "Max pages (audit only)",
+            "type": "integer",
+            "description": "Maximum pages to fetch in audit profile.",
+            "default": 10
+        },
+        "max_urls_per_domain": {
+            "title": "Max URLs per domain",
+            "type": "integer",
+            "description": "Hard cap on HTTP fetches per company (home, sitemap, discovered pages, posts, RSS).",
+            "default": 16
+        },
+        "max_post_pages": {
+            "title": "Max blog posts per domain",
+            "type": "integer",
+            "description": "Article URLs to fetch from the blog index or RSS feed (within URL budget).",
+            "default": 4
+        },
+        "discover_from_home": {
+            "title": "Discover from homepage",
+            "type": "boolean",
+            "description": "Score internal links on home to enqueue pricing, blog, careers, about.",
+            "default": true
+        },
+        "parse_rss": {
+            "title": "Parse RSS/Atom feed",
+            "type": "boolean",
+            "description": "Fetch feed linked from home for blog cadence (counts toward URL budget).",
+            "default": true
+        },
+        "fetch_sitemap": {
+            "title": "Fetch sitemap.xml",
+            "type": "boolean",
+            "description": "Seed sitemap.xml (apex + www) for blog lastmod hints and child blog sitemaps.",
+            "default": true
+        },
+        "include_careers": {
+            "title": "Include careers page",
+            "type": "boolean",
+            "description": "Discover or fallback-fetch careers/jobs URLs.",
+            "default": true
+        },
+        "same_domain_only": {
+            "title": "Same domain only (audit)",
+            "type": "boolean",
+            "description": "Only follow pages within the same domain (audit profile).",
+            "default": true
+        },
+        "mode": {
+            "title": "Crawling mode",
+            "type": "string",
+            "description": "auto: Cheerio first, Playwright for dynamic. fast: Cheerio only. headless: Playwright only.",
+            "enum": ["auto", "fast", "headless"],
+            "default": "auto"
+        }
+    }
+}
